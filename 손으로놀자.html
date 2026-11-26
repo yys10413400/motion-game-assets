@@ -200,7 +200,19 @@
     padding: 8px 26px; border-radius: 999px; background: rgba(255, 255, 255, 0.92);
     color: #4a3b2a; font-size: clamp(19px, 2.1vw, 30px); box-shadow: 0 4px 10px rgba(80, 50, 20, 0.15);
   }
-  .gp-note { padding: 4px 16px; border-radius: 999px; background: rgba(255, 255, 255, 0.75); color: #6b4f2a; font-size: clamp(16px, 1.6vw, 22px); }
+  /* 게임 설명: 무궁화 꽃이 피었습니다와 같은 두 칸 규칙 상자 */
+  .gp-rules { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+  .gp-rule {
+    padding: 8px 14px; border-radius: 22px; font-size: clamp(14px, 1.6vw, 20px); line-height: 1.35;
+    box-shadow: 0 4px 10px rgba(80, 50, 20, 0.12); word-break: keep-all;
+  }
+  .gp-rule b { display: block; font-weight: normal; font-size: 1.15em; margin-bottom: 2px; }
+  .gp-rule.go   { background: rgba(233, 249, 234, 0.96); color: #2a6a33; }
+  .gp-rule.stop { background: rgba(255, 233, 230, 0.96); color: #b3261e; }
+  .gp-rule.gold { background: rgba(255, 246, 214, 0.96); color: #8a6200; }
+  .gpanel:has(.gp-rules) .gp-art:not(.small) { max-height: 24vh; }
+  @media (max-width: 620px) { .gp-rules { grid-template-columns: 1fr; } }
+  .gp-note { word-break: keep-all; padding: 4px 16px; border-radius: 999px; background: rgba(255, 255, 255, 0.75); color: #6b4f2a; font-size: clamp(16px, 1.6vw, 22px); }
   .gp-btns { display: flex; gap: 18px; align-items: center; justify-content: center; flex-wrap: wrap; margin-top: 0.6vh; }
   button.gp-back {
     padding: 10px 26px; border-radius: 999px; background: #fff; color: #6b4f2a;
@@ -410,7 +422,11 @@
       <img class="cbg" data-ui="cbg-bugs" alt="">
       <img class="gp-art" data-ui="art-bug" alt="">
       <div class="otitle gp-title" data-t="벌레 잡기">벌레 잡기</div>
-      <div class="gp-howto">손가락으로 벌레를 콕! 잡아요. 나비 🦋는 잡으면 안 돼요!</div>
+      <div class="gp-rules">
+        <div class="gp-rule go"><b>🪰 벌레를 콕!</b>손가락 끝으로 벌레를 잡으면 +1점</div>
+        <div class="gp-rule stop"><b>🦋 나비는 안 돼요!</b>나비를 건드리면 -1점</div>
+      </div>
+      <div class="gp-note">⏰ 60초 동안 많이 잡아요 · 갈수록 빨라져요!</div>
       <div class="gp-btns">
         <button class="gp-back" data-home data-hover>← 게임 선택</button>
         <button class="gp-play" id="startBtn" data-hover disabled><img class="btnbg" data-ui="btn-mint" alt=""><span class="pl"><img data-ui="tri" alt=""><span class="lbl">준비 중…</span></span></button>
@@ -439,7 +455,11 @@
       <img class="cbg" data-ui="cbg-food" alt="">
       <img class="gp-art" data-ui="art-food" alt="">
       <div class="otitle gp-title" data-t="냠냠 먹기">냠냠 먹기</div>
-      <div class="gp-howto">입을 크게 벌려서 간식을 냠냠! 고추 🌶️는 먹으면 안 돼요!</div>
+      <div class="gp-rules">
+        <div class="gp-rule go"><b>😮 입을 크게 아~</b>떨어지는 간식에 입을 대고 벌리면 냠! +1점</div>
+        <div class="gp-rule stop"><b>🌶️ 고추는 매워요!</b>고추가 오면 입을 꼭 다물어요. 먹으면 -1점</div>
+      </div>
+      <div class="gp-note">⏰ 60초 · 시작하면 먼저 입 다물기·벌리기를 한 번 맞춰요</div>
       <div class="gp-btns">
         <button class="gp-back" data-home data-hover>← 게임 선택</button>
         <button class="gp-play" id="calibBtn" disabled><img class="btnbg" data-ui="btn-coral" alt=""><span class="pl"><img data-ui="tri" alt=""><span class="lbl">준비 중…</span></span></button>
@@ -472,7 +492,11 @@
       <img class="gp-art" data-ui="art-balloon" alt="">
       <div class="otitle gp-title" data-t="풍선 대결">풍선 대결</div>
       <span class="tag2">2인 대결</span>
-      <div class="gp-howto">두 명이 나란히 서요! <span class="c1">왼쪽 1P</span> · <span class="c2">오른쪽 2P</span></div>
+      <div class="gp-rules">
+        <div class="gp-rule go"><b>🎈 내 풍선을 콕!</b>내 쪽(<span class="c1">왼쪽 1P</span> · <span class="c2">오른쪽 2P</span>) 풍선을 손가락으로 터뜨리면 +1점</div>
+        <div class="gp-rule gold"><b>⭐ 황금 풍선</b>반짝이는 황금 풍선은 +3점!</div>
+      </div>
+      <div class="gp-note">⏰ 60초 뒤 점수가 많은 사람이 이겨요 · 두 명이 나란히 서요</div>
       <div class="gp-btns">
         <button class="gp-back" data-home data-hover>← 게임 선택</button>
         <button class="gp-play" id="duelStart" data-hover><img class="btnbg" data-ui="btn-blue" alt=""><span class="pl"><img data-ui="tri" alt=""><span class="lbl">시작하기</span></span></button>
