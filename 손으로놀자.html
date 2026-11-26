@@ -1102,6 +1102,10 @@ function refreshSound() {
 }
 refreshSound();
 refreshAudioHint();
+// 무궁화 꽃이 피었습니다에서 효과음을 바꾸고 돌아왔을 때 다시 읽기 (효과음 설정은 두 게임이 같이 써요)
+function resyncSound() { try { muted = localStorage.getItem("sfx") === "off"; } catch (e) {} refreshSound(); }
+addEventListener("pageshow", resyncSound);
+addEventListener("storage", e => { if (e.key === "sfx") resyncSound(); });
 $("soundBtn").onclick = e => {
   e.stopPropagation();
   unlockAudio();

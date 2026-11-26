@@ -97,6 +97,8 @@
     border: 0; border-radius: 999px; padding: 9px 18px; background: transparent; color: #8a7458;
     font-size: clamp(16px, 1.9vw, 22px); min-height: 46px;
   }
+  .seg button.toggle { background: #fff; color: var(--pink-deep); box-shadow: 0 3px 0 #e2cfb4, 0 0 0 3px var(--pink-soft); }
+  .seg button.toggle.off { background: transparent; color: #9a8b78; box-shadow: none; }
   .seg button[aria-pressed="true"] { background: #fff; color: var(--pink-deep); box-shadow: 0 3px 0 #e2cfb4, 0 0 0 3px var(--pink-soft); }
   .note { margin: 4px 0 0; font-size: clamp(13px, 1.5vw, 16px); color: #9a7f5f; min-height: 1.2em; }
 
@@ -118,7 +120,17 @@
     display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; padding: 7px 16px; border-radius: 999px;
     background: #eef6ee; color: #3d6b45; font-size: clamp(13px, 1.5vw, 17px);
   }
-  .back-link { position: absolute; left: 16px; top: 14px; font-size: 15px; color: #8a7458; text-decoration: none; padding: 6px 12px; border-radius: 999px; background: #f6efe3; }
+  /* 손으로 놀자와 같은 "게임 선택" 버튼 (손 홈 아이콘) */
+  .menu-btn {
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 16px 4px 6px; border-radius: 999px; border: 0;
+    background: rgba(255, 255, 255, 0.94); color: #6b4f2a; text-decoration: none; font: inherit;
+    font-size: clamp(16px, 1.8vw, 24px); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18); cursor: pointer;
+  }
+  .menu-btn img { width: clamp(34px, 3vw, 52px); height: auto; }
+  .menu-btn:active { transform: translateY(2px); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18); }
+  .panel .menu-btn.top { position: absolute; left: 14px; top: 12px; background: #f6efe3; box-shadow: none; }
+  #quitBtn { position: fixed; left: 12px; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 4; font-size: clamp(18px, 2vw, 30px); }
+  #quitBtn img { width: clamp(40px, 3.6vw, 64px); }
 
   /* 놀이 중 위쪽 글자 */
   #chant {
@@ -184,12 +196,13 @@
 <div id="msg" class="hidden"></div>
 <div id="count" class="hidden"></div>
 <div class="corner left hidden" id="hudLeft"><div class="chip" id="levelChip">👀 보통</div></div>
+<button class="menu-btn hidden" id="quitBtn" data-go-menu title="게임 선택으로"><img src="img/home.png" alt="">게임 선택</button>
 <div class="corner right hidden" id="hudRight"><button class="chip" id="pauseBtn" aria-label="잠깐 멈추기">⏸ 잠깐</button></div>
 
 <!-- 처음 화면: 설정 -->
 <div class="screen" id="home">
   <div class="panel">
-    <a class="back-link" id="backLink" href="../손으로놀자.html">← 모션게임</a>
+    <button class="menu-btn top" data-go-menu title="손으로 놀자 게임 선택으로"><img src="img/home.png" alt="">게임 선택</button>
     <img class="hero" src="../art/mugunghwa-game.png" alt="">
     <h1 class="otitle" data-t="무궁화 꽃이 피었습니다">무궁화 꽃이 피었습니다</h1>
     <p class="sub">카메라가 술래예요! 먼저 술래에게 도착하면 이겨요</p>
@@ -207,9 +220,10 @@
         <button data-v="easy">🙂 너그러움</button><button data-v="normal">👀 보통</button><button data-v="hawk">🦅 매의 눈</button>
       </div>
     </div>
-    <div class="setting"><span>술래 목소리</span>
-      <div class="seg" data-key="voice">
-        <button data-v="on">🔊 켜기</button><button data-v="off">🔇 끄기</button>
+    <div class="setting"><span>소리</span>
+      <div class="seg">
+        <button class="toggle" data-key="voice" data-on="🗣 술래 목소리 켜짐" data-off="🔇 술래 목소리 꺼짐"></button>
+        <button class="toggle" data-key="sfx" data-on="🎵 효과음 켜짐" data-off="🔇 효과음 꺼짐"></button>
       </div>
     </div>
     <p class="note" id="setNote"></p>
@@ -233,6 +247,7 @@
     <p class="sub" id="camErrText">카메라를 쓸 수 있게 허락해 주세요.</p>
     <p class="note" id="camErrCode"></p>
     <div class="btn-row">
+      <button class="menu-btn" data-go-menu><img src="img/home.png" alt="">게임 선택</button>
       <button class="small-btn" data-go-home>처음으로</button>
       <button class="big-btn" id="retryBtn">다시 해 보기</button>
     </div>
@@ -244,6 +259,7 @@
   <div class="panel">
     <h2 class="otitle" data-t="잠깐 쉬어요">잠깐 쉬어요</h2>
     <div class="btn-row">
+      <button class="menu-btn" data-go-menu><img src="img/home.png" alt="">게임 선택</button>
       <button class="small-btn" data-go-home>처음으로</button>
       <button class="big-btn" id="resumeBtn">▶ 계속하기</button>
     </div>
@@ -257,6 +273,7 @@
     <div class="result-lines" id="resultLines"></div>
     <p class="note">🙌 두 손을 머리 위로 번쩍 들면 다시 시작해요</p>
     <div class="btn-row">
+      <button class="menu-btn" data-go-menu><img src="img/home.png" alt="">게임 선택</button>
       <button class="small-btn" data-go-home>설정 바꾸기</button>
       <button class="big-btn" id="againBtn">▶ 다시 하기</button>
     </div>
@@ -294,11 +311,30 @@ const LEVELS = {
 };
 const settings = { players: "1", level: "normal", voice: "on" };
 try { Object.assign(settings, JSON.parse(localStorage.getItem("mugunghwa-settings") || "{}")); } catch (e) {}
-const saveSettings = () => { try { localStorage.setItem("mugunghwa-settings", JSON.stringify(settings)); } catch (e) {} };
+// 효과음 켜기·끄기는 손으로 놀자와 같이 써요 (같은 "sfx" 저장값)
+function readShared() { try { settings.sfx = localStorage.getItem("sfx") === "off" ? "off" : "on"; } catch (e) { settings.sfx = settings.sfx || "on"; } }
+readShared();
+const saveSettings = () => {
+  try {
+    const { sfx, ...own } = settings;
+    localStorage.setItem("mugunghwa-settings", JSON.stringify(own));
+    localStorage.setItem("sfx", sfx);
+  } catch (e) {}
+};
 
-document.querySelectorAll(".seg").forEach(seg => {
+const segPainters = [];
+// 켜짐/꺼짐 버튼 (누를 때마다 바뀜)
+document.querySelectorAll("button.toggle").forEach(b => {
+  const key = b.dataset.key;
+  const paint = () => { const on = settings[key] !== "off"; b.textContent = on ? b.dataset.on : b.dataset.off; b.classList.toggle("off", !on); b.setAttribute("aria-pressed", on); };
+  segPainters.push(paint);
+  b.onclick = () => { settings[key] = settings[key] === "off" ? "on" : "off"; saveSettings(); paint(); refreshNote(); audio(); sfx.tick(); };
+  paint();
+});
+document.querySelectorAll(".seg[data-key]").forEach(seg => {
   const key = seg.dataset.key;
   const paint = () => seg.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === settings[key]));
+  segPainters.push(paint);
   seg.querySelectorAll("button").forEach(b => b.onclick = () => { settings[key] = b.dataset.v; saveSettings(); paint(); refreshNote(); sfx.tick(); });
   paint();
 });
@@ -311,7 +347,7 @@ function audio() {
   return ac;
 }
 function tone(freq, dur, { type = "sine", vol = 0.18, delay = 0, slide = 0 } = {}) {
-  const a = ac; if (!a) return;
+  const a = ac; if (!a || settings.sfx === "off") return;
   const t = a.currentTime + delay, o = a.createOscillator(), g = a.createGain();
   o.type = type; o.frequency.setValueAtTime(freq, t);
   if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(40, freq * slide), t + dur);
@@ -361,6 +397,10 @@ function refreshNote() {
   else n.textContent = "카메라에서 2~3걸음 떨어져, 몸이 화면에 다 보이게 서요.";
 }
 refreshNote();
+// 손으로 놀자에서 효과음을 바꾸고 돌아왔을 때 다시 읽기
+const resync = () => { readShared(); segPainters.forEach(f => f()); };
+addEventListener("pageshow", resync);
+addEventListener("storage", e => { if (e.key === "sfx") resync(); });
 
 // ---------- 화면 크기 ----------
 let W = 0, H = 0, DPR = 1;
@@ -576,6 +616,12 @@ function showCamError(e, poseFailed = false) {
 }
 $("retryBtn").onclick = () => $("startBtn").onclick();
 document.querySelectorAll("[data-go-home]").forEach(b => b.onclick = goHome);
+// 손으로 놀자 게임 선택 화면으로: 카메라를 먼저 끄고 넘어가요 (그래야 메뉴에서 카메라를 바로 쓸 수 있어요)
+function goMenu() {
+  hush(); keepAwake(false); stopCamera(); sfx.tick();
+  location.href = "../손으로놀자.html";
+}
+document.querySelectorAll("[data-go-menu]").forEach(b => b.onclick = goMenu);
 $("againBtn").onclick = () => { sfx.tick(); enterReady(); };
 $("pauseBtn").onclick = () => pause(true);
 $("resumeBtn").onclick = () => pause(false);
@@ -589,7 +635,7 @@ addEventListener("keydown", e => {
 function goHome() {
   hush(); keepAwake(false); stopCamera();
   G.screen = "home"; G.phase = "idle"; show("home");
-  ["chant", "count", "hudLeft", "hudRight"].forEach(id => $(id).classList.add("hidden"));
+  ["chant", "count", "hudLeft", "hudRight", "quitBtn"].forEach(id => $(id).classList.add("hidden"));
   setMsg("");
 }
 function enterReady() {
@@ -598,7 +644,7 @@ function enterReady() {
   bodies.forEach(b => b.reset());
   G.winner = -1; G.popups = []; G.petals = []; G.phase = "idle"; G.tagFace = 0;
   G.screen = "ready"; show(null);
-  $("hudLeft").classList.remove("hidden"); $("hudRight").classList.remove("hidden");
+  $("hudLeft").classList.remove("hidden"); $("hudRight").classList.remove("hidden"); $("quitBtn").classList.remove("hidden");
   $("levelChip").textContent = lv().name;
   $("chant").classList.add("hidden");
   keepAwake(true);
@@ -1207,7 +1253,6 @@ function frame(now) {
 requestAnimationFrame(frame);
 
 // 설치된 앱(홈 화면)에서 열었으면 "← 모션게임" 링크는 숨겨요
-if (matchMedia("(display-mode: standalone), (display-mode: fullscreen)").matches || navigator.standalone) $("backLink").classList.add("hidden");
 // 홈 화면 설치·오프라인 실행용
 if (ON_WEB && "serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 
