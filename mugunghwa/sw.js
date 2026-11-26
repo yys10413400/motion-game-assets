@@ -1,6 +1,6 @@
 // 홈 화면 앱: 한 번 열어 두면 인터넷이 없어도 놀 수 있게 파일을 기기에 보관해요.
 // 카메라 영상은 여기를 지나가지 않아요 (영상은 네트워크로 보내지 않아요).
-const CACHE = "mugunghwa-v4";
+const CACHE = "mugunghwa-v5";
 const CORE = [
   "./",
   "./index.html",
@@ -22,7 +22,8 @@ const CORE = [
   "../art/mugunghwa-game.png",
 ];
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+  // cache: "reload" = 브라우저에 남은 예전 파일 말고 서버의 새 파일로 보관
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE.map(u => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
   e.waitUntil(
@@ -38,8 +39,8 @@ self.addEventListener("fetch", e => {
   const isFont = /fonts\.(googleapis|gstatic)\.com$|cdn\.jsdelivr\.net$/.test(url.hostname) && /font|woff|css/.test(req.destination + url.pathname);
   if (!sameOrigin && !isFont) return;
   if (sameOrigin && req.mode === "navigate") {
-    // 페이지는 새 버전을 먼저, 인터넷이 없으면 보관본
-    e.respondWith(fetch(req).then(res => { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); return res; })
+    // 페이지는 열 때마다 서버에 새 버전이 있는지 확인 (GitHub의 10분 보관을 건너뜀), 인터넷이 없으면 보관본
+    e.respondWith(fetch(req, { cache: "no-cache" }).then(res => { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); return res; })
       .catch(() => caches.match(req).then(r => r || caches.match("./index.html"))));
     return;
   }
